@@ -1,7 +1,3 @@
-# Project-Homelab-Setup
-Outfitting an Optiplex 9020 with a WiFi card and initial Docker setup.
-
-
 # Project: Homelab Setup
 
 > I used generative AI to help me create this project documentation. The ideas and project presented here are my own.
@@ -15,18 +11,17 @@ Outfitting an Optiplex 9020 with a WiFi card and initial Docker setup.
 **Hardware:** Optiplex 9020 Workstation, Motorola Moto G Power 2021, tp-link AX3000 Wi-Fi 6 Bluetooth 5.3 PCIe Adapter
 
 **Software/Tools:**
-- [Primary tool or platform]
+- [Debian 13 Command Line]
 - [Supporting tool or app]
 - [Optional additional tool]
 
 ### Quick Start Steps
 
-1. [Set up the required environment]
-2. [Acquire or prepare the files/resources]
-3. [Configure the system or script]
-4. [Run the project and test it]
-5. [Document the results]
-6. [Enjoy the finished outcome]
+1. Install Wi-Fi card hardware
+2. Install Wi-Fi card software
+3. Make sure Wi-Fi works
+4. Debian Check-up and update
+5. Installing Docker
 
 > *[Optional personal note or observation about the project.]*
 
