@@ -8,14 +8,14 @@
 
 **Goal:** Set up an Optiplex 9020 PC for use as a personal homelab server. Setup and install a WiFi card, and setup and install Docker.
 
-**Hardware:** Optiplex 9020 Workstation, Motorola Moto G Power 2021, tp-link AX3000 Wi-Fi 6 Bluetooth 5.3 PCIe Adapter
+**Hardware:** Optiplex 9020 Workstation, Motorola Moto G Power 2021, TP-Link AX3000 Wi-Fi 6 Bluetooth 5.3 PCIe Adapter
 
 **Software/Tools:**
-- [Debian 13 Command Line]
-- [Supporting tool or app]
-- [Optional additional tool]
+- Debian 13 Command Line
+- Supporting tool or app
+- Optional additional tool
 
-### Quick Start Steps
+### Project Steps
 
 1. Install Wi-Fi card hardware
 2. Install Wi-Fi card software
@@ -23,25 +23,14 @@
 4. Debian Check-up and update
 5. Installing Docker
 
-> *[Optional personal note or observation about the project.]*
+> *I wrote these steps at the start of the project. If something goes wrong we may need more steps.*
 
-## 2. Prerequisites & Setup
+## 2. Installing Wi-Fi Card Hardware
 
-### Installing and Updating [Tool / Environment]
+This was, overall, pretty simple. The PC is a Dell Optiplex 9020. The card itself fit in a PCIe x1 slot on the motherboard. The antennae were easy to screw in and position.
+I did have some trouble with the internal cable. It goes from the card itself to a () slot on the motherboard. The () slot end of the cable had a rectangular bit on the side, meant to keep the cable secure in the socket once mounted. However, its size made it impossible to plug in the cable in the first place. Because it was around 10PM that night, I immediately chose a destructive path. I got my hands on some rather big pliers (double check if they're called pliers) and snapped the plastic piece off of the cable. I doubt my warranty survived.
 
-[Explain what the tool is and why it is needed.]
 
-```bash
-# Example commands
-```
-
-### Granting Permissions / Configuring the Environment
-
-[Describe any permissions, folder access, or setup steps required.]
-
-```bash
-# Example commands
-```
 
 ## 3. Preparing the Files / Resources
 
