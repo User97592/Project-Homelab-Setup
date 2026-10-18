@@ -1,6 +1,6 @@
 # Project: Homelab Setup
 
-> I used generative AI to help me create this project documentation. The ideas and project presented here are my own.
+> I used generative AI to help me create this project documentation. Specifically I used it to help with formatting and readability. The ideas and project presented here are my own.
 >
 > *My own personal commentary will be italicized.*
 
