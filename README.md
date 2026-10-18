@@ -32,7 +32,33 @@ I did have some trouble with the internal cable. It goes from the card itself to
 
 
 
-## 3. Preparing the Files / Resources
+## 3. Installing Wi-Fi Card Software
+
+I have not powered on the Optiplex for a hot minute. College education, recently getting hired and my own laziness make a nasty combo. Now, it's worth noting that this PC has Debian 13 installed on it with no GUI. I set it up this way on purpose to force myself to learn more about server management, command line and hopefully SSH down the line.
+
+What's more important for right now is that I set it up this way in, perhaps, August or September? I don't exactly remember when. I also don't remember my login or password, and I can't find it written down anywhere for my life. So now I need to go find the USB stick I set up to install Debian with.
+
+
+## 3.5. Re-Installing Debian 13
+
+I've installed Debian a few times now. Once on the Optiplex and several other times on virtual machines. For me, it's pretty straightforward. Pretty much all the default options will get me where I need to go, in most cases.
+
+Now, in "Configure the network", I see two network interfaces. They are labeled:
+eno1: Intel Coeporation Ethernet Connection I217-LM
+wlp4s0: MEDIATEK Corp. MT7922 802.1ax PCI Express Wireless Network Adapter (wireless).
+
+Turns out selecting the Wireless interface just let me plug-and-play and get on my home Wi-Fi.
+
+After installing only the core system utilities and the SSH server (so I can SSH into it on other devices), I'm greeted with the minimalist command line that I've come to enjoy.
+
+The command "ip a" (short for "ip address") shows me I have an IP address on my network. In my case it's a standard 192.168 address, because that's the IP address your device will get when it's on a normal home network. Having this knowledge alone has convinced several of my friends that I'm a computer wizard hacker man.
+
+> *Side tangent time! Let's talk about Linux distros. Why did I choose Debian?*
+> *It's for several reasons.*
+> *First, I already have the file and the bootable USB for it. The setup took maybe 20 minutes because I didn't have to get the iso file and make the bootable USB, and that time is even with me almost ruining the entire operating system.*
+> *Second, Debian fills a very important role within Linux distros. It's incredibly stable and comes with almost no extra frills. That's why people made Ubuntu from copying and modifying a version of Debian. In fact, there are hundreds of distros made from Debian for this exact reason.*
+> *Third, I use Linux Mint all the time for my own personal stuff, like gaming. Mint comes from Ubuntu, which comes from Debian. Because of this, Mint has a lot of things borrowed from Debian, especially command-line and terminal stuff. That's important because as of right now the server is only a command-line. The familiarity will definitely come in handy for me.*
+> *Fourth, I've already installed Debian plenty of times. It's straightforward and easy compared to many Linux distros and especially to Windows and Mac.*
 
 ### Downloading / Acquiring [Resource]
 
