@@ -2,7 +2,7 @@
 
 > I used generative AI to help me create this project documentation. Specifically I used it to help with formatting and readability. The ideas and project presented here are my own.
 >
-> *My own personal commentary will be italicized.*
+> *My own personal, tangential commentary will be italicized.*
 
 ## 1. Project Overview & Objective
 
@@ -38,7 +38,7 @@ I have not powered on the Optiplex for a hot minute. College education, recently
 What's more important for right now is that I set it up this way in, perhaps, August or September? I don't exactly remember when. I also don't remember my login or password, and I can't find it written down anywhere for my life. So now I need to go find the USB stick I set up to install Debian with.
 
 
-## 3.5. Re-Installing Debian 13
+### 3.5. Re-Installing Debian 13
 
 I've installed Debian a few times now. Once on the Optiplex and several other times on virtual machines. For me, it's pretty straightforward. Pretty much all the default options will get me where I need to go, in most cases.
 
@@ -80,13 +80,11 @@ I do have an IP address, as established earlier. This means the PC can communica
 So, pinging 1.1.1.1 (Cloudflare) like so:
 
 ```bash
-#
 ping -c 4 1.1.1.1
 ```
 
-will give us:
+will give us this:
 ```bash
-#
 PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
 64 bytes from 1.1.1.1: icmp_seq=1 ttl=251 time=21.5 ms
 64 bytes from 1.1.1.1: icmp_seq=2 ttl=251 time=18.2 ms
@@ -99,7 +97,56 @@ rtt min/avg/max/mdev = 18.246/22.834/29.306/4.031 ms
 
 ```
 
-That's enough to tell me that I can go out to the internet and back on this PC.
+The results are saying how much data is coming back from 1.1.1.1, and wouldn't you know it, that's the exact amount I sent to them. That's enough to tell me that I can go out to the internet and back on this PC.
+
+>*A short explanation of what ping does in case the reader doesn't know.*
+>
+>*The ping command is one of the first things I learned when I was taught about Linux.*
+>
+>*On paper, it's simple. It sends out some stuff to an address, and waits for whatever's there to send that same stuff back to you.*
+>
+>*That function alone has saved me many times throughout college and other projects like this.*
+>
+>
+
+
+### 4.2. Can I act as root?
+
+When I installed Debian I accidentally left the root password blank. This means that, by default, I'm not going to be running around as root to do my important commands. Instead, I'll be using the sudo (superuser do) modifier when I need to. Sudo tells Debian to treat the one specific command like it's coming from root, even if it's not. Usually this comes with a password authentication.
+
+I tested whether or not sudo works by running:
+
+```bash
+sudo whoami
+```
+
+If sudo works, this command returns "root". Otherwise, it returns whatever account name you're using sudo from.
+
+In my case, it returned "root". So, we're all good there. Root access or sudo, whichever you use, gets important when you start messing around with Docker, which is exactly what I'm going to be doing.
+
+
+### 4.3 Remote Control my PC
+
+In the 1950s, God said "let there be computers", and so it was.
+
+Then, God said "let there be two computers connected by a wire, and let them communicate with each other", and thus ARPANET was born.
+
+Then, God said "let there be two computers connected by a wire, but take out the wire and put the two computers on entirely different networks, and also put one of them in the most dangerous coffee shop internet you've ever seen", and so it was. People got to work solving this problem, and we got things like Telnet and remote shell. These solved the different networks and the no wire part, but it wasn't safe. Enter the mind of Tatu Ylönen. This madman made an encrypted version of remote shell.
+
+This bad boy came to be known as Secure Shell, or SSH. It was made specifically to make a secure connection from your computer to another computer in a different network, while one or both computers are in unsafe networks. Coincidentally, it's also the undisputed best way to remote control a Linux server. It's so good that no one's made a widespread replacement for it since it was released in 1995, 31 years ago. People have instead been improving it for 31 entire years.
+
+So naturally, that's what I'm going to be using.
+
+As of now, there's a monitor and keyboard connected to the homelab PC. I don't want to keep it that way. I'd rather open up the laptop I'm typing on, or the PC I mentioned in the Android website self-hosting project, open up the terminal and remote control my server from there. A lot of real businesses run their own servers this way as well.
+
+The most basic version of the ssh command looks like this:
+
+```bash
+ssh username@123.456.789.0
+```
+
+> *Fun fact: There's nothing at 123.456.789.0. IPv4 addresses can't have any numbers above 255, so for our example, it's a substitute for a real IP address.*
+
 
 
 > *Hey kids! My full IP address is 127.192.168.25*
