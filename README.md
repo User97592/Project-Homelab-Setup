@@ -27,18 +27,18 @@
 ## 2. Installing Wi-Fi Card Hardware
 
 This was, overall, pretty simple. The PC is a Dell Optiplex 9020. The card itself fit in a PCIe x1 slot on the motherboard. The antennae were easy to screw in and position.
-I did have some trouble with the internal cable. It goes from the card itself to a () slot on the motherboard. The () slot end of the cable had a rectangular bit on the side, meant to keep the cable secure in the socket once mounted. However, its size made it impossible to plug in the cable in the first place. Because it was around 10PM that night, I immediately chose a destructive path. I got my hands on some rather big pliers (double check if they're called pliers) and snapped the plastic piece off of the cable. I doubt my warranty survived.
+I did have some trouble with the internal cable. It goes from the card itself to a INT_USB slot on the motherboard. The INT_USB slot end of the cable had a rectangular bit on the side, meant to keep the cable secure in the socket once mounted. However, its size made it impossible to plug in the cable in the first place. Because it was around 10PM that night, I immediately chose a destructive path. I got my hands on some rather big pliers (double check if they're called pliers) and snapped the plastic piece off of the cable. I doubt my warranty survived. But, it did work. The cable fits. Now it's time to get the software ready. I'll come back once there's an update to tell about.
 
 
 
 ## 3. Installing Wi-Fi Card Software
 
-I have not powered on the Optiplex for a hot minute. College education, recently getting hired and my own laziness make a nasty combo. Now, it's worth noting that this PC has Debian 13 installed on it with no GUI. I set it up this way on purpose to force myself to learn more about server management, command line and hopefully SSH down the line.
+I have not powered on the Optiplex for a hot minute. College schedule, recently getting hired and my own laziness make a nasty combo. Now, it's worth noting that this PC has Debian 13 installed on it with no GUI. I set it up this way on purpose to force myself to learn more about server management, command line and hopefully SSH down the line.
 
 What's more important for right now is that I set it up this way in, perhaps, August or September? I don't exactly remember when. I also don't remember my login or password, and I can't find it written down anywhere for my life. So now I need to go find the USB stick I set up to install Debian with.
 
 
-### 3.5. Re-Installing Debian 13
+### 3.1. Re-Installing Debian 13
 
 I've installed Debian a few times now. Once on the Optiplex and several other times on virtual machines. For me, it's pretty straightforward. Pretty much all the default options will get me where I need to go, in most cases.
 
@@ -49,6 +49,8 @@ wlp4s0: MEDIATEK Corp. MT7922 802.1ax PCI Express Wireless Network Adapter (wire
 Turns out selecting the Wireless interface just let me plug-and-play and get on my home Wi-Fi.
 
 After installing only the core system utilities and the SSH server (so I can SSH into it on other devices), I'm greeted with the minimalist command line that I've come to enjoy.
+
+> *Remember that bit about SSH, it'll get important pretty soon.*
 
 The command "ip a" (short for "ip address") shows me I have an IP address on my network. In my case it's a standard 192.168 address, because that's the IP address your device will get when it's on a normal home network. Having this knowledge alone has convinced several of my friends that I'm a computer wizard hacker man.
 
@@ -64,8 +66,6 @@ The command "ip a" (short for "ip address") shows me I have an IP address on my 
 
 ## 4. Final Check-up Before Building a Dock
 
-[Explain where the files came from and any limitations or caveats.]
-
 I could simply start with installing docker and finish this project write-up, but I'd like to be ever so slightly more careful than that. Before getting started, I want to make sure:
 1. Internet works
 2. I can access root
@@ -75,7 +75,7 @@ I could simply start with installing docker and finish this project write-up, bu
 
 ### 4.1. Does the Internet work?
 
-I do have an IP address, as established earlier. This means the PC can communicate with the router. This is very good but I'm going to need a bit more. I need the PC to be able to communicate with the wider internet. The best way to test this is with a network admin's best friend: the ping command.
+I do have an IP address, as established earlier. This means the PC and the router can communicate with each other. This is very good but I'm going to need a bit more. I need the PC to be able to communicate with the wider internet. The best way to test this is with a network admin's best friend: the ping command.
 
 So, pinging 1.1.1.1 (Cloudflare) like so:
 
@@ -99,7 +99,7 @@ rtt min/avg/max/mdev = 18.246/22.834/29.306/4.031 ms
 
 The results are saying how much data is coming back from 1.1.1.1, and wouldn't you know it, that's the exact amount I sent to them. That's enough to tell me that I can go out to the internet and back on this PC.
 
->*A short explanation of what ping does in case the reader doesn't know.*
+>*Today's Tangent Time is targeted towards technical trainees.*
 >
 >*The ping command is one of the first things I learned when I was taught about Linux.*
 >
@@ -107,7 +107,7 @@ The results are saying how much data is coming back from 1.1.1.1, and wouldn't y
 >
 >*That function alone has saved me many times throughout college and other projects like this.*
 >
->
+>*Also, Cloudflare is a big tech company that does a lot of stuff, but one of them is having 1.1.1.1 publicly available for DNS reasons. I can ping it all day every day and it won't really do anything to their system or mine. So it's a safe address to practice pinging with.*
 
 
 ### 4.2. Can I act as root?
