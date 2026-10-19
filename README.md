@@ -8,12 +8,11 @@
 
 **Goal:** Set up an Optiplex 9020 PC for use as a personal homelab server. Setup and install a WiFi card, and setup and install Docker.
 
-**Hardware:** Optiplex 9020 Workstation, Motorola Moto G Power 2021, TP-Link AX3000 Wi-Fi 6 Bluetooth 5.3 PCIe Adapter
+**Hardware:** Optiplex 9020 Workstation, TP-Link AX3000 Wi-Fi 6 Bluetooth 5.3 PCIe Adapter
 
 **Software/Tools:**
 - Debian 13 Command Line
-- Supporting tool or app
-- Optional additional tool
+- Risk of Rain 2 Soundtrack
 
 ### Project Steps
 
@@ -53,16 +52,59 @@ After installing only the core system utilities and the SSH server (so I can SSH
 
 The command "ip a" (short for "ip address") shows me I have an IP address on my network. In my case it's a standard 192.168 address, because that's the IP address your device will get when it's on a normal home network. Having this knowledge alone has convinced several of my friends that I'm a computer wizard hacker man.
 
-> *Side tangent time! Let's talk about Linux distros. Why did I choose Debian?*
-> *It's for several reasons.*
+> *Side tangent time! Let's talk about Linux distros. Why did I choose Debian? It's for several reasons.*
+>
 > *First, I already have the file and the bootable USB for it. The setup took maybe 20 minutes because I didn't have to get the iso file and make the bootable USB, and that time is even with me almost ruining the entire operating system.*
+>
 > *Second, Debian fills a very important role within Linux distros. It's incredibly stable and comes with almost no extra frills. That's why people made Ubuntu from copying and modifying a version of Debian. In fact, there are hundreds of distros made from Debian for this exact reason.*
+>
 > *Third, I use Linux Mint all the time for my own personal stuff, like gaming. Mint comes from Ubuntu, which comes from Debian. Because of this, Mint has a lot of things borrowed from Debian, especially command-line and terminal stuff. That's important because as of right now the server is only a command-line. The familiarity will definitely come in handy for me.*
+>
 > *Fourth, I've already installed Debian plenty of times. It's straightforward and easy compared to many Linux distros and especially to Windows and Mac.*
 
-### Downloading / Acquiring [Resource]
+## 4. Final Check-up Before Building a Dock
 
 [Explain where the files came from and any limitations or caveats.]
+
+I could simply start with installing docker and finish this project write-up, but I'd like to be ever so slightly more careful than that. Before getting started, I want to make sure:
+1. Internet works
+2. I can access root
+3. I can SSH into the Optiplex
+4. The homelab PC gets a static address
+5. Check some local system stuff
+
+### 4.1. Does the Internet work?
+
+I do have an IP address, as established earlier. This means the PC can communicate with the router. This is very good but I'm going to need a bit more. I need the PC to be able to communicate with the wider internet. The best way to test this is with a network admin's best friend: the ping command.
+
+So, pinging 1.1.1.1 (Cloudflare) like so:
+
+```bash
+#
+ping -c 4 1.1.1.1
+```
+
+will give us:
+```bash
+#
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=251 time=21.5 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=251 time=18.2 ms
+64 bytes from 1.1.1.1: icmp_seq=3 ttl=251 time=29.3 ms
+64 bytes from 1.1.1.1: icmp_seq=4 ttl=251 time=22.3 ms
+
+--- 1.1.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 18.246/22.834/29.306/4.031 ms
+
+```
+
+That's enough to tell me that I can go out to the internet and back on this PC.
+
+
+> *Hey kids! My full IP address is 127.192.168.25*
+>
+> *Go on, try to hack into my home server! I dare you!*
 
 ### Accessing / Unpacking the Files
 
