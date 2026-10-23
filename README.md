@@ -14,6 +14,9 @@
 - Debian 13 Command Line
 - Risk of Rain 2 Soundtrack
 
+Post-Project Summary:
+[write the summary here]
+
 ### Project Steps
 
 1. Install Wi-Fi card hardware
@@ -103,7 +106,7 @@ The results are saying how much data is coming back from 1.1.1.1, and wouldn't y
 >
 >*The ping command is one of the first things I learned when I was taught about Linux.*
 >
->*On paper, it's simple. It sends out some stuff to an address, and waits for whatever's there to send that same stuff back to you.*
+>*What ping does is pretty simple. It sends out some stuff to an address, and waits for whatever lives there to send that same stuff back to you.*
 >
 >*That function alone has saved me many times throughout college and other projects like this.*
 >
@@ -146,6 +149,12 @@ ssh username@123.456.789.0
 ```
 
 > *Fun fact: There's nothing at 123.456.789.0. IPv4 addresses can't have any numbers above 255, so for our example, it's a substitute for a real IP address.*
+
+However, it's best practice, or something you should always do, to include the user you're logging in as in the ssh command. It's polite to the computer, because computers don't like getting confused.
+
+```bash
+ssh username@username@123.456.789.0
+```
 
 
 
