@@ -150,12 +150,6 @@ ssh username@123.456.789.0
 
 > *Fun fact: There's nothing at 123.456.789.0. IPv4 addresses can't have any numbers above 255, so for our example, it's a substitute for a real IP address.*
 
-However, it's best practice, or something you should always do, to include the user you're logging in as in the ssh command. It's polite to the computer, because computers don't like getting confused.
-
-```bash
-ssh username@username@123.456.789.0
-```
-
 
 
 > *Hey kids! My full IP address is 127.192.168.25*
