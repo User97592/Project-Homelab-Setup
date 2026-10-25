@@ -150,11 +150,27 @@ ssh username@123.456.789.0
 
 > *Fun fact: There's nothing at 123.456.789.0. IPv4 addresses can't have any numbers above 255, so for our example, it's a substitute for a real IP address.*
 
+Remember back when I installed Debian on the PC and said that the SSH server will get important soon? This is when it gets important. If I didn't install that earlier I wouldn't be able to use ssh on the server. That would mean I'd need to keep a keyboard and monitor attached to the homelab PC all the time, and I don't want to do that. In fact, that's specifically what I'm trying to avoid.
 
+All that to say, I did some off-screen testing and SSH works now. Yippee!
 
 > *Hey kids! My full IP address is 127.192.168.25*
 >
-> *Go on, try to hack into my home server! I dare you!*
+> *Go on, hit me with your best malware! I dare you!*
+
+### 4.4 Making my PC Stop Accidentally Moving
+
+While we're on the topic of SSH and not needing a monitor, it's time to talk about IP addresses and how your home network works. Normally, whenever a device like your phone, anything vaguely labeled "smart", any Apple product, or a computer connects to your network, the router gives it a private IP address. This lets it talk to the router, and the router talks to the rest of the internet on behalf of the device. In reality, what the router does is more complex, but that's a topic for another time.
+
+The thing is, the IP address you get from your router is randomized. This is called DHCP. The homelab PC currently uses DHCP beause that's the default for everything on my home network, and probably yours too. For any normal device, this is perfectly fine. However, the homelab server is not a normal device. I need to access it via SSH regularly, and in order to get to it by SSH I need to know its IP address. With DHCP on for the PC, it's not unlike me trying to visit my friend's house, but they live in a different house every day. I need to give them one house, which means one IP address.
+
+> *Just want to address a security concern here. DHCP is a security measure that I'll be disabling for the sake of my own convenience. However, it's okay in my case, because everything in my home network uses a private IP address. These addresses don't go out to the internet, they only work with the router and with each other. This is perfect for my needs. This is also why pretty much any home network will have 192.168.x.x IP addresses. Since none of them go to the internet, having the same numbers doesn't cause any problems.*
+>
+> *TL;DR, a static IP address is not really a security issue as long as your network is safe.*
+
+In order to set a static IP address on my PC, I need to do a fancy magic spell called a DHCP reservation. This basically means I tell the router: "When my homelab PC asks you for an IP address, you can assign it any address you want as long as it's 123.456.789.0"
+
+With that, I'm going to go log on to my home network router and do the fancy magic spell. I'll be back once there's more to report on.
 
 ### Accessing / Unpacking the Files
 
