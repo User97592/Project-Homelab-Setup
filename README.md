@@ -172,6 +172,23 @@ In order to set a static IP address on my PC, I need to do a fancy magic spell c
 
 With that, I'm going to go log on to my home network router and do the fancy magic spell. I'll be back once there's more to report on.
 
+
+What's good, kids. I'm back. It's actually been quite a while since I wrote the last part. I can't log in to the router, so I'm going to instead do a different bit of trickery known as brainwashing the PC.
+
+Linux PC's come with instructions in the form of text files. The thing that my homelab uses is a networking configuration file. In Debian, that's stored in /etc/network/interfaces.
+
+This tells the PC to set its own IP address on the network instead of asking the router for one. There is a potential problem, however. On any router with DHCP going, there's a range of addresses it can give. The average private home wifi has 254 addresses available, total. The router might be able to choose randomly from all 254 of these addreses, or only half, or maybe fewer. Since I can't get into my router, I can't see the DHCP settings, and thus I can't see what exactly the range is. So, in this case, it's time to go gambling.
+
+I'm going to pick an address, tell the homelab PC to only pick that one when it's on the WiFi, and then start gambling. Since the static address comes from the PC and not the router, there's a risk of the router assigning the same address to another device. I'm going to research a plan to deal with this, but for right now I'm going to pick an address not in use right now and hope the router doesn't decide it's my time, anytime soon.
+
+I'm going to paste the text from the config files into the config folder so you can see what it looks like.
+
+
+
+> *If you try this at home, please do the DHCP reservation on the router if it's at all possible.*
+
+
+
 ### Accessing / Unpacking the Files
 
 [Describe how the project files were moved, extracted, or accessed.]
