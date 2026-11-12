@@ -1,0 +1,17 @@
+# This file describes the network interfaces available on your system
+# and how to activate them. For more information, see interfaces(5).
+
+source /etc/network/interfaces.d/*
+
+# The loopback network interface
+auto lo
+iface lo inet loopback
+
+# The primary network interface
+allow-hotplug wlp4s0
+iface wlp4s0 inet static
+        address 192.168.0.50/24
+        gateway 192.168.0.1
+        dns-nameservers 123.456.789.000 1.1.1.1
+        wpa-ssid (Network Name)
+        wpa-psk  (Network Password)
