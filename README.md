@@ -26,6 +26,12 @@ Post-Project Summary:
 5. Installing Docker
 
 > *I wrote these steps at the start of the project. If something goes wrong we may need more steps.*
+>
+> *Also, I have no idea who is going to read this project file. It could be anyone from a potential employer to someone who's completely new to github and Docker.8
+> 
+> *Because of this, I will be spending quite a bit of time explaining computing concepts. For example, this project write-up has a very sarcastic explanation of SSH.*
+> 
+> *I don't mean to insult anyone's intelligence. These explanations are for me to keep my knowledge up, and to try to make sure as many people as possible can understand what I'm doing.*
 
 ## 2. Installing Wi-Fi Card Hardware
 
