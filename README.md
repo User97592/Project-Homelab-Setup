@@ -194,6 +194,15 @@ I'm going to paste the text from the config files into the config folder so you 
 > *If you try this at home, please do the DHCP reservation on the router if it's at all possible.*
 
 
+## 5. Building a Dock
+It has been a fat minute since I've written here, yet again. But now I'm working on installing docker. Since I'm basically on a fresh debian install, I'm going to be pulling my docker install steps from Docker's website, which tells me how to install Docker on a fresh debian box.
+https://docs.docker.com/engine/install/debian/
+
+Fortunately for me, the website lists its own steps. Here we go.
+
+### 5.1 The part of the zombie movie where we search the building and find no zombies
+Probably not a great title but I'm keeping it because it's my project write-up and I can do what I want. This step involves removing any duplicate or outdated packages so that Docker can install correctly. Hence the zombie metaphor in the section title.
+
 
 ### Accessing / Unpacking the Files
 
