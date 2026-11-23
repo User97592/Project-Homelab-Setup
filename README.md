@@ -203,6 +203,32 @@ Fortunately for me, the website lists its own steps. Here we go.
 ### 5.1 The part of the zombie movie where we search the building and find no zombies
 Probably not a great title but I'm keeping it because it's my project write-up and I can do what I want. This step involves removing any duplicate or outdated packages so that Docker can install correctly. Hence the zombie metaphor in the section title.
 
+The website even gives us the command for it:
+sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-doc docker-buildx podman-docker containerd runc | cut -f1)
+
+Because I haven't really done anything with my Debian machine yet, there weren't any conflicting packages to uninstall. I can safely move on to the next part now.
+
+### 5.1 Turns out paralyzing my PC has downsides
+The long and short of it is that DNS isn't working. The only time I messed with DNS was when I put the homelab PC on a static IP address.
+
+I know this because the next step in installing the docker engine on the homelab is the following two commands:
+sudo apt update
+sudo apt install ca-certificates curl
+
+sudo apt update is pretty straightforward. It goes and finds all the updates for the things installed on your machine.
+
+sudo apt install ca-certificates curl is also not terribly complex. Curl is used to get data from computers using URLs. Normally these computers are servers.
+
+The thing is, both of these commands depend on DNS working. The updates for Debian usually come from servers hosted by the people who maintain Debian, and the certificates for curl also seem to come from Debian's servers, based on the error messages.
+
+The error messages all say "Temporary failure resolving 'deb.debian.org'". I'll explain what DNS does in a minute but I'm first going to solve the problem. I know the only time I could have messed with DNS was when I put the PC on a static IP.
+
+Now, just saying "DNS isn't working" is all well and good, but we need to get more specific.
+
+I know that internet connection works because I can ping the internet. On top of that, the config file I wrote for the network interface is also fine. It has two nameservers listed: one that goes to my ISP and another that goes to Cloudflare. I know I didn't mess up the router because I can't actually do anything with the router unless I unplug it. I'm going to go do some research and tell you, dear reader, what I find.
+
+
+
 
 ### Accessing / Unpacking the Files
 
