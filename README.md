@@ -234,7 +234,8 @@ I found the file. It's called "/etc/resolv.conf". Looks like it's auto generated
 Therefore, the fix is to write the correct information into "/etc/resolv.conf".
 
 > *I'm tired right now so I'm going to paste here what I put into the file, and then go back and actually make the files in the config folder later*
-> *nameserver 192.168.0.1\nnameserver 1.1.1.1\n*
+> *nameserver 192.168.0.1\n
+>  nameserver 1.1.1.1\n*
 >
 
 And with that, DNS works again! Time to go install the docker engine!
