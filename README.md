@@ -227,7 +227,17 @@ Now, just saying "DNS isn't working" is all well and good, but we need to get mo
 
 I know that internet connection works because I can ping the internet. On top of that, the config file I wrote for the network interface is also fine. It has two nameservers listed: one that goes to my ISP and another that goes to Cloudflare. I know I didn't mess up the router because I can't actually do anything with the router unless I unplug it. I'm going to go do some research and tell you, dear reader, what I find.
 
+I'm back. As far as I can tell, the mistake definitely happened when I switched the homelab PC over to a static IP. I set up the config file correctly, but I think there was another config file that needs to be set up for DNS to work.
 
+I found the file. It's called "/etc/resolv.conf". Looks like it's auto generated whenever the PC boots because it expects DHCP, and because DNS settings normally come from DHCP on the router instead of the config file on the computer, the file is empty. The homelab has no idea where to go to translate a website name to an actual computer-readable address.
+
+Therefore, the fix is to write the correct information into "/etc/resolv.conf".
+
+> *I'm tired right now so I'm going to paste here what I put into the file, and then go back and actually make the files in the config folder later*
+> *nameserver 192.168.0.1\nnameserver 1.1.1.1\n*
+>
+
+And with that, DNS works again! Time to go install the docker engine!
 
 
 ### Accessing / Unpacking the Files
