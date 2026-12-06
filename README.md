@@ -240,6 +240,84 @@ Therefore, the fix is to write the correct information into "/etc/resolv.conf".
 
 And with that, DNS works again! Time to go install the docker engine!
 
+### 5.1 I Would Have Been Your Daddy
+
+I couldn't think of a title so I went with the Halo reference.
+
+The idea behind this last part is that it's really just "sudo apt install docker" with some extra steps. I had to look this up to see how it works but I'll relay the basics here.
+
+Whenever you "sudo apt install" anything, apt (Advanced Package Tool) looks at a list of available packages. Before running the instructions from Docker's website, that list was a bunch of packages for Debian that was already on the machine. Installing docker engine needs us to tell apt to look at Docker's website as well. That's what the following commands do. The GPG key is used for authorization so Docker's systems will let me install docker engine. 
+
+```bash
+# Add Docker's official GPG key:
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Add the repository to Apt sources:
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+```
+
+
+Then the next part is the sudo apt install. Since apt now knows to look around in Docker's list of packages as well as the local one for Debian, the install works.
+
+```bash
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+The install worked for me. No error messages or anything. That's quite satisfying after the mess of DNS and config files from earlier (editing two config files but it was my first time). Now for the last step, actually double checking that it works. The last three commands use systemctl to check the docker program's status, turn it on and then run a demo image named "hello world".
+
+```bash
+ sudo systemctl status docker
+ sudo systemctl start docker
+ sudo docker run hello-world
+```
+
+Here's what the "hello-world" docker command gave me:
+
+```bash
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+4f55086f7dd0: Pull complete 
+d5e71e642bf5: Download complete 
+Digest: sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+```
+
+
+And with that, the project is done! I'm going to put the big summary up at the top of the document now. Thanks for sticking with me all the way through three hundred something lines of this text file!
 
 ### Accessing / Unpacking the Files
 
