@@ -13,9 +13,15 @@
 **Software/Tools:**
 - Debian 13 Command Line
 - Risk of Rain 2 Soundtrack
+- Project Wingman soundtrack
+- Super Mario Galaxy soundtrack
+
+> *These are my three favorite video game soundtracks of all time. Risk of Rain being my top choice and, in my opinion, the best soundtrack in a game I've ever heard.*
 
 Post-Project Summary:
-[write the summary here]
+[I took a hand-me-down work PC with a dead hard drive and no internet connection and breathed new life into it. I replaced its SSD, installed a Wi-Fi card, installed Debian twice (I fucked up the first time), and then got into the software side. I set up SSH on the PC so I could work on it without keeping a keyboard and monitor attached to it at all times. I then set the PC's IP address to a static one, which took a long time but I figured it out. Setting the IP address that way broke DNS, so I had to fix that in a config file as well. Then I used Docker's official website documentation to install the Docker engine.]
+[Topics covered include OS installation, a bit of hardware, SSH, DHCP, DNS, config files (but only a little bit), and Docker (also only a little bit).]
+[I plan to delve into docker properly later on, but this project is meant to ensure that I *can* use Docker.]
 
 ### Project Steps
 
