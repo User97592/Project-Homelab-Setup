@@ -244,6 +244,8 @@ Therefore, the fix is to write the correct information into "/etc/resolv.conf".
 >  nameserver 1.1.1.1\n*
 >
 
+> *Update: I pasted the text into a file in the config folder. Wheee!*
+
 And with that, DNS works again! Time to go install the docker engine!
 
 ### 5.1 I Would Have Been Your Daddy
